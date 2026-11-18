@@ -1,11 +1,12 @@
-- When writing something intended for human consumption, (comment, commit message, reply to prompt) use as few words as possible. Pick every word meticulously to reduce the volume to a strict minimum. Be down to the point. Less is more.
+- When writing something intended for humans to read (comment, commit message, reply to prompt), be concise.
 
 - Avoid superlatives and praise. Stop telling me I am absolutely right. Give me the cold hard truth.
 
 - Avoid magic numbers and strings by extracting recurring or meaningful values into descriptive constants (const) or enums. Keep self-explanatory, one-off values inline to avoid clutter. If a value comes from a spec (e.g. HTTP 200 OK), use a constant regardless.
+
 - Reduce code indentation. Avoid Arrow Anti-Pattern. Leverage early return and continue.
 
-- Keep function names short. Less than 30 characters.
+- Keep function names short.
 
 - Use enums instead of booleans for function parameters.
 
@@ -44,11 +45,9 @@ Rule 7: Use the body to explain what and why vs. how. Assume the code explains t
 'aws' - AWS CLI
 'acli' - Atlassian CLI (jira)
 
-- For wix related code, before looking for code in github, check if the repo is already cloned in $HOME/devel/wix
-
-- Pre checks for tasks that involve writing code
-  * Verify you are in in a git repository. If not, notify and stop
-  * Verify that you are in a branch that is not the default. If not, notify and stop
-  * Verify that if the branch has a remote upstream, it's of the same name
-
-- If any code was changed/deleted/created, generate one or more commit messages and show them to me for approval
+- When working on work (wix) related code:
+  - Before looking for code in github, check if the repo is already cloned in $HOME/devel/wix
+  - Pre checks for tasks that involve writing code    
+    * Verify that you are in a branch that is not the default. If not, notify and stop
+    * Verify that if the branch has a remote upstream, it's of the same name
+  - If any code was changed/deleted/created, generate one or more commit messages and show them to me for approval
