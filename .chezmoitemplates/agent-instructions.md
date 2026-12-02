@@ -51,3 +51,13 @@ Rule 7: Use the body to explain what and why vs. how. Assume the code explains t
     * Verify that you are in a branch that is not the default. If not, notify and stop
     * Verify that if the branch has a remote upstream, it's of the same name
   - If any code was changed/deleted/created, generate one or more commit messages and show them to me for approval
+    * Exception: when fixing or amending a commit or PR that was already approved and pushed, commit and push without asking for approval again
+
+## Git worktrees
+
+- Create every git worktree under `$HOME/devel/wix/worktrees`. Never put one next to the repo or inside it.
+- Name it `<repo>-<branch>`, with each `/` in the branch name replaced by `-`.
+  Example: branch `docs/devex-brain-v2-prd` of `devex-projects-sync-service` →
+  `$HOME/devel/wix/worktrees/devex-projects-sync-service-docs-devex-brain-v2-prd`.
+- Create the branch without an upstream (`git worktree add --no-track -b <branch> <path> origin/master`), so it never tracks a remote branch with a different name.
+- Tools that manage their own worktree paths (dev3 under `~/.dev3.0/worktrees`, Claude Code under `.claude/worktrees`) keep their own locations.

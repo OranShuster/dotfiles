@@ -1,0 +1,18 @@
+#!/bin/bash
+# chezmoi modify_ script: current ~/.claude/settings.json arrives on stdin.
+# Write the managed settings, keep AICM-installed hooks from the live file.
+set -euo pipefail
+
+SRC="$CHEZMOI_SOURCE_DIR/.chezmoitemplates/claude-settings.json"
+# ponytail: AICM hooks are recognized by their ~/.claude/hooks/ script path; switch to an AICM manifest if one ships
+AICM_HOOK_PATH='/\.claude/hooks/'
+
+live=$(cat)
+
+# Per hook event, append live entries that run an AICM hook script and aren't already managed.
+jq --indent 2 --argjson live "${live:-\{\}}" --arg re "$AICM_HOOK_PATH" '
+  reduce ($live.hooks // {} | to_entries[]) as $e (.;
+    ($e.value | map(select(any(.hooks[]?; .command // "" | test($re))))) as $aicm
+    | if ($aicm | length) > 0 then .hooks[$e.key] = (.hooks[$e.key] // []) + ($aicm - (.hooks[$e.key] // [])) else . end
+  )
+' "$SRC"

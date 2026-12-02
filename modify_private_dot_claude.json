@@ -1,6 +1,7 @@
 #!/bin/bash
 # chezmoi modify_ script: current ~/.claude.json arrives on stdin.
-# Inject the managed mcpServers block, leave all other (state) keys untouched.
+# Inject the managed mcpServers block, keep AICM-installed servers (aicm: true),
+# leave all other (state) keys untouched.
 set -euo pipefail
 
 read -r -d '' MCP <<'JSON' || true
@@ -78,4 +79,4 @@ JSON
 
 input=$(cat)
 # ponytail: $(...) strips jq's trailing newline so output matches ~/.claude.json (no EOF newline)
-printf '%s' "$(echo "${input:-\{\}}" | jq --argjson mcp "$MCP" '.mcpServers = $mcp')"
+printf '%s' "$(echo "${input:-\{\}}" | jq --argjson mcp "$MCP" '.mcpServers = $mcp + ((.mcpServers // {}) | with_entries(select(.value.aicm == true)))')"
